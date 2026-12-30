@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1088008937528",
+    "project_id": "boutikmanage",
+    "storage_bucket": "boutikmanage.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1088008937528:android:c7621c4c7633597c7586cd",
+        "android_client_info": {
+          "package_name": "com.aistudio.boutiq.bzvkmr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIaRe4wf7ADHBOyMobCJlj6WCp4YVp1F4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
