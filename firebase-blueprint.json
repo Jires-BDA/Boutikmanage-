@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "Shop": {
+      "title": "Shop",
+      "description": "Boutique profile scoped to an owner UID, enabling future multi-boutique expansion.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Firebase Auth UID of the shop owner." },
+        "name": { "type": "string", "description": "Display name of the shop." },
+        "currency": { "type": "string", "enum": ["XAF", "EUR", "USD", "CDF"], "description": "Primary currency code (default XAF / FCFA)." },
+        "phone": { "type": "string", "description": "Optional shop phone number." },
+        "address": { "type": "string", "description": "Optional shop address or neighborhood." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerUid", "name", "currency", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Product catalog entry supporting wholesale pack purchase and retail/wholesale resale.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "retailUnit": { "type": "string" },
+        "wholesaleUnit": { "type": "string" },
+        "unitsPerPack": { "type": "integer" },
+        "buyPricePack": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "retailPrice": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "stockQty": { "type": "integer" },
+        "lowStockThreshold": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "category", "retailUnit", "unitsPerPack", "buyPricePack", "unitCost", "retailPrice", "stockQty", "lowStockThreshold", "createdAt", "updatedAt"]
+    },
+    "PriceHistoryEntry": {
+      "title": "PriceHistoryEntry",
+      "description": "Immutable record preserving historical purchase costs and selling prices.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "changeType": { "type": "string", "enum": ["INITIAL", "RESTOCK", "PRICE_EDIT"] },
+        "packQty": { "type": "integer" },
+        "buyPricePack": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "retailPrice": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "previousUnitCost": { "type": "number" },
+        "previousRetailPrice": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "productId", "productName", "changeType", "packQty", "buyPricePack", "unitCost", "retailPrice", "previousUnitCost", "previousRetailPrice", "createdAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Audit trail entry for every stock inflow, sale outflow, cancellation, or manual adjustment.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "type": { "type": "string", "enum": ["IN_RESTOCK", "OUT_SALE", "IN_SALE_CANCEL", "ADJUSTMENT"] },
+        "quantityDelta": { "type": "integer" },
+        "stockAfter": { "type": "integer" },
+        "unitCost": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "productId", "productName", "type", "quantityDelta", "stockAfter", "unitCost", "createdAt"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Completed or cancelled sale transaction with snapshot COGS and realized gross profit.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "grossProfit": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "MOBILE_MONEY", "CARD", "CREDIT"] },
+        "amountPaid": { "type": "number" },
+        "creditAmount": { "type": "number" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "status": { "type": "string", "enum": ["COMPLETED", "CANCELLED"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "items", "totalAmount", "totalCost", "grossProfit", "paymentMethod", "amountPaid", "creditAmount", "status", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Recorded shop expense distinguishing merchandise restocks from operating costs.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "category": { "type": "string", "enum": ["MERCHANDISE", "TRANSPORT", "RENT", "UTILITIES", "SALARY", "OTHER"] },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "expenseDate": { "type": "string", "description": "YYYY-MM-DD local date." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "category", "amount", "description", "expenseDate", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer profile tracking purchases, repayments, and remaining credit debt.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "note": { "type": "string" },
+        "totalPurchased": { "type": "number" },
+        "totalPaid": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "totalPurchased", "totalPaid", "balanceDue", "createdAt", "updatedAt"]
+    },
+    "CustomerLedgerEntry": {
+      "title": "CustomerLedgerEntry",
+      "description": "Immutable ledger entry for customer credit sales and debt repayments.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "type": { "type": "string", "enum": ["CREDIT_SALE", "REPAYMENT"] },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "saleId": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "customerId", "customerName", "type", "amount", "paymentMethod", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "Shop settings and metadata owned by a merchant."
+    },
+    "/shops/{shopId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Products with wholesale/retail pricing and current stock quantity."
+    },
+    "/shops/{shopId}/priceHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/PriceHistoryEntry" },
+      "description": "Historical purchase cost and selling price audit log."
+    },
+    "/shops/{shopId}/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Chronological inventory movement records."
+    },
+    "/shops/{shopId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Sales transactions with snapshot COGS and gross profit."
+    },
+    "/shops/{shopId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Shop expenses categorized into merchandise vs operating expenses."
+    },
+    "/shops/{shopId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Shop customers and running credit balances."
+    },
+    "/shops/{shopId}/customerLedger/{entryId}": {
+      "schema": { "$ref": "#/entities/CustomerLedgerEntry" },
+      "description": "Chronological credit sales and repayment history per customer."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "BoutikManage",
+  "description": "Application de gestion de boutique hors ligne et cloud automatique en FCFA pour commerçants et détaillants (Congo-Brazzaville).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
